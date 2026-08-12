@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adelpro/turath-mcp",
+  "description": "An MCP server that gives AI clients accurate access to the turath.io library — authors, books, pages, and search. Wraps the turath-sdk package.",
+  "repository": {
+    "url": "https://github.com/adelpro/turath-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "turath-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

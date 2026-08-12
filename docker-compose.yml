@@ -1,0 +1,22 @@
+services:
+  turath-mcp:
+    build: .
+    container_name: turath-mcp
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - '127.0.0.1:${PORT:-9000}:${PORT:-9000}'
+    mem_limit: 256m
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:${PORT:-9000}/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

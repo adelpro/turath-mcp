@@ -1,0 +1,76 @@
+{
+  "name": "turath-mcp",
+  "version": "1.0.0",
+  "description": "An MCP server that gives AI clients accurate access to the turath.io library — authors, books, pages, and search — over stdio and Streamable HTTP.",
+  "type": "module",
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "start:http": "cross-env TRANSPORT=http node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "dev:http": "cross-env TRANSPORT=http tsx src/server.ts",
+    "lint": "eslint src/**/*.{ts,tsx}",
+    "lint:fix": "eslint src/**/*.{ts,tsx} --fix",
+    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,css,md}'",
+    "pretest": "node scripts/check-versions.js",
+    "test": "yarn build && yarn test:stdio && yarn test:http",
+    "test:stdio": "node scripts/test.js",
+    "test:http": "node scripts/test-http.js",
+    "check:submission": "node scripts/check-submission.js",
+    "prepare": "husky"
+  },
+  "bin": {
+    "turath-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "turath",
+    "turath.io",
+    "arabic",
+    "islamic",
+    "books",
+    "author",
+    "search",
+    "claude",
+    "ai"
+  ],
+  "mcpName": "io.github.adelpro/turath-mcp",
+  "author": "adelpro <contact@adelpro.us.kg>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adelpro/turath-mcp.git"
+  },
+  "packageManager": "yarn@1.22.22",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.19.1",
+    "turath-sdk": "^1.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
+    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^26.1.2",
+    "@typescript-eslint/eslint-plugin": "^8.53.1",
+    "@typescript-eslint/parser": "^8.53.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.0.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.8.0",
+    "rimraf": "^6.1.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.1"
+  }
+}
